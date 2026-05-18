@@ -228,22 +228,17 @@ export default {
     // 历史记录按钮点击
     onHistoryTap() {
       // 检查是否已登录
-      const openid = uni.getStorageSync('openid');
-      if (!openid) {
-        uni.showToast({
-          title: '请先登录',
-          icon: 'none'
-        });
-        // 跳转到登录页面
-        uni.reLaunch({
-          url: '/pages/login/login'
-        });
-        return;
-      }
+      // 登录判断：只提示，不跳转
+	  console.log('AI页面获取登录信息历史记录按钮');
+	  console.log(this.userId);
+       if (!this.userId) {
+         uni.showToast({ title: '请先登录', icon: 'none' });
+         return;
+       }
       // 显示加载提示
-      uni.showLoading({
+   /*   uni.showLoading({
         title: '加载历史记录...',
-      });
+      }); */
       // 先刷新历史记录列表
       this.loadHistoryList(() => {
         uni.hideLoading();
@@ -257,20 +252,17 @@ export default {
     },
     // 加载历史记录列表
     loadHistoryList(callback) {
-      const openid = uni.getStorageSync('openid');
-      if (!openid) {
+     // const openid = uni.getStorageSync('openid');
+      if (!this.userId) {
         if (callback && typeof callback === 'function') {
           callback();
         }
         return;
       }
-      const apiUrl = `${BASE_URL}/chat/history`;
+	  const apiUrl = `${BASE_URL}/chat/history?openid=${this.userId}`;
       uni.request({
         url: apiUrl,
         method: 'GET',
-        data: {
-          openid: openid
-        },
         success: (res) => {
           console.log('历史记录接口响应:', res);
           if (res.statusCode === 200) {
@@ -294,7 +286,11 @@ export default {
             if (callback && typeof callback === 'function') {
               callback();
             }
-          } else {
+          } else if (res.statusCode === 404) {
+        // 用户未找到或没有历史记录，返回空列表
+			this.historyList = [];
+			if (callback && typeof callback === 'function') callback();
+		  }else {
             uni.showToast({
               title: '获取历史记录失败',
               icon: 'none'
