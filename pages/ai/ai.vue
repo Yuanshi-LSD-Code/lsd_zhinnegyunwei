@@ -1237,7 +1237,7 @@ this;
   position: fixed;
   left: 50rpx;
   right: 50rpx;
-  bottom: 240rpx; /* 为按钮留出空间：按钮高度50rpx + 下边距80rpx + 间距10rpx */
+  bottom: 200rpx; /* 为按钮留出空间：按钮高度50rpx + 下边距80rpx + 间距10rpx */
   min-height: 200rpx;
   z-index: 100;
 }
@@ -1258,7 +1258,7 @@ this;
 .button-container {
   position: fixed;
   left: 50rpx;
-  bottom: 180rpx;
+  bottom: 140rpx;
   width: 550rpx;
   height: 50rpx;
   background-color: #f0f0f0;
@@ -1300,7 +1300,7 @@ this;
 .circle-button {
   position: fixed;
   right: 50rpx; /* 右侧距离屏幕右边50rpx */
-  bottom: 180rpx; /* 下边距离屏幕下边80rpx */
+  bottom: 140rpx; /* 下边距离屏幕下边80rpx */
   width: 50rpx; /* 直径 */
   height: 50rpx; /* 直径 */
   background-color: #87CEEB; /* 天蓝色 */
