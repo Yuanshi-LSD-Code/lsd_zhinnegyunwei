@@ -83,8 +83,8 @@
 			:value="inputText"
 			@input="onInput"
 			maxlength="500"
-			auto-height
 			:disabled="isTextareaDisabled"
+			fixed="true"
 		  />
 		</view>
 
@@ -1064,7 +1064,7 @@ this;
 }
 
 .navbar-title {
-  font-size: 24rpx;
+  /* font-size: 24rpx; */
   font-weight: bold;
   color: #333;
   text-align: center;
@@ -1159,7 +1159,7 @@ this;
 .chat-list {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 15px 510rpx; /* 底部留出输入框区域的空间 */
+  padding: 10px 15px 350rpx; /* 底部留出输入框区域的空间 */
   box-sizing: border-box;
 }
 
@@ -1238,21 +1238,24 @@ this;
   left: 50rpx;
   right: 50rpx;
   bottom: 200rpx; /* 为按钮留出空间：按钮高度50rpx + 下边距80rpx + 间距10rpx */
-  min-height: 200rpx;
+  height: 100rpx;        /* 固定高度 */
+  min-height: 100rpx;
   z-index: 100;
 }
 
 .textarea {
   width: 100%;
+  height: 100rpx;        /* 与父容器等高 */
   min-height: inherit;
   background-color: #f0f0f0; /* 浅灰色填充 */
   border-radius: 25rpx; /* 圆弧倒角，高度的一半 */
-  padding: 30rpx;
+  padding: 10rpx 30rpx;  /* 减小上下内边距，使文字垂直居中 */
   font-size: 32rpx; /* 8号字体 */
   color: #000000; /* 黑色 */
   font-family: "SimSun", "宋体", sans-serif; /* 宋体 */
   border: 1rpx solid #cccccc; /* 灰色细框 */
   box-sizing: border-box;
+  resize: none;          /* 禁止拖拽缩放  */
 }
 
 .button-container {
