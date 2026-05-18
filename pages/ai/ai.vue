@@ -110,9 +110,9 @@
 		</view>
 
 		<!-- 底部提示文字 -->
-		<view class="footer-notice">
+<!-- 		<view class="footer-notice">
 		  内容由Ai生成，仅供参考
-		</view>
+		</view> -->
 	  </view>
 	</view>
    	</main-layout>
