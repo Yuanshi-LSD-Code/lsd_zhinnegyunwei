@@ -35,7 +35,7 @@
 			"style": {
 				"navigationBarTitleText": "AI助手",
 				"enablePullDownRefresh": false,
-				"navigationStyle": "custom"   // 新增此行
+				"navigationStyle": "custom"   // 新增此行，去掉原生导航栏
 			}
 		},
 		{
