@@ -236,9 +236,9 @@ export default {
          return;
        }
       // 显示加载提示
-   /*   uni.showLoading({
+     uni.showLoading({
         title: '加载历史记录...',
-      }); */
+      });
       // 先刷新历史记录列表
       this.loadHistoryList(() => {
         uni.hideLoading();
@@ -580,19 +580,10 @@ export default {
     },
     // 右侧圆形按钮点击事件 - 调用新的API
     onCircleButtonTap() {
-      // 首先检查是否已登录
-      const openid = uni.getStorageSync('openid');
-      if (!openid) {
-        uni.showToast({
-          title: '请先登录',
-          icon: 'none'
-        });
-        // 跳转到登录页面
-        uni.reLaunch({
-          url: '/pages/login/login'
-        });
-        return;
-      }
+	  if (!this.userId) {
+	    uni.showToast({ title: '请先登录', icon: 'none' });
+	    return;
+	  }
 
       const { inputText, isButtonEnabled, isLoading, selectorIndex, assistantList, isTextareaDisabled, isPolling } =
 this;
@@ -673,7 +664,7 @@ this;
 
       if (assistantType === 'agent') {
         // Agent 类型：使用流式接口
-        this.startAgentStream(openid, assistantId, assistantName);
+        this.startAgentStream(this.userId, assistantId, assistantName);
       } else {
         // Chat 类型：原有逻辑（创建任务 + 轮询）
         const createTaskUrl = `${BASE_URL}/chat/create_task`;
@@ -684,7 +675,7 @@ this;
             'Content-Type': 'application/json'
           },
           data: {
-            openid: openid,
+            openid: this.userId,
             question: inputText.trim(),
             chat_id: assistantId,
             dialog_id: assistantId,
@@ -849,7 +840,7 @@ this;
     },
 
     // Agent 流式请求
-    startAgentStream(openid, assistantId, assistantName) {
+    startAgentStream(userId, assistantId, assistantName) {
       const messageList = this.messageList;
       const lastUserMsg = messageList.filter(msg => msg.role === 'user').pop();
       const userQuery = lastUserMsg ? lastUserMsg.content : '';
@@ -884,7 +875,7 @@ this;
           assistant_id: assistantId,
           query: userQuery,
           session_id: sessionId,
-          user_id: openid,
+          user_id: userId,
           dialog_name: assistantName,
           stream: true
         },
