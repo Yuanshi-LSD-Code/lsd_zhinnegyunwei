@@ -41,7 +41,7 @@
 		</scroll-view>
 	  </view>
 
-	  <view class="container" :style="{ display: 'flex', flexDirection: 'column', paddingTop: navbarHeight + 20 + 'px' }">
+	  <view class="container" :style="{ display: 'flex', flexDirection: 'column', paddingTop: navbarHeight + 5 + 'px' }">
 		<!-- 聊天消息列表 -->
 		<scroll-view
 		  class="chat-list"
@@ -1159,7 +1159,7 @@ this;
 .chat-list {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 15px 350rpx; /* 底部留出输入框区域的空间 */
+  padding: 10px 15px 340rpx; /* 底部留出输入框区域的空间 */
   box-sizing: border-box;
 }
 
@@ -1238,24 +1238,25 @@ this;
   left: 50rpx;
   right: 50rpx;
   bottom: 200rpx; /* 为按钮留出空间：按钮高度50rpx + 下边距80rpx + 间距10rpx */
-  height: 100rpx;        /* 固定高度 */
-  min-height: 100rpx;
+  height: 120rpx;        /* 固定高度 */
+  min-height: 120rpx;
   z-index: 100;
 }
 
 .textarea {
   width: 100%;
-  height: 100rpx;        /* 与父容器等高 */
-  min-height: inherit;
+  height: 120rpx;        /* 与父容器等高 */
   background-color: #f0f0f0; /* 浅灰色填充 */
   border-radius: 25rpx; /* 圆弧倒角，高度的一半 */
-  padding: 10rpx 30rpx;  /* 减小上下内边距，使文字垂直居中 */
+  padding: 5rpx 30rpx;  /* 减小上下内边距，使文字垂直居中 */
   font-size: 32rpx; /* 8号字体 */
   color: #000000; /* 黑色 */
   font-family: "SimSun", "宋体", sans-serif; /* 宋体 */
+  line-height: 1.4;       /* 与内容高度计算一致 */
   border: 1rpx solid #cccccc; /* 灰色细框 */
   box-sizing: border-box;
   resize: none;          /* 禁止拖拽缩放  */
+  overflow-y: hidden;     /* 若输入超过两行，允许滚动 */
 }
 
 .button-container {

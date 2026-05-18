@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/base-common/main-tab-bar/main-tab-bar"],{"3ead":function(n,t,e){"use strict";e.d(t,"b",(function(){return a})),e.d(t,"c",(function(){return r})),e.d(t,"a",(function(){}));var a=function(){var n=this.$createElement;this._self._c},r=[]},"59dd":function(n,t,e){"use strict";e.r(t);var a=e("3ead"),r=e("c082");for(var o in r)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return r[n]}))}(o);e("6122");var i=e("f0c5"),u=Object(i["a"])(r["default"],a["b"],a["c"],!1,null,"5c482f2a",null,!1,a["a"],void 0);t["default"]=u.exports},"5c70":function(n,t,e){},6122:function(n,t,e){"use strict";var a=e("5c70"),r=e.n(a);r.a},"77dc":function(n,t,e){"use strict";(function(n){Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var e={name:"main-tab-bar",props:{navList:{type:Array,default:function(){return[]}},pageCount:Number,navIndex:""},data:function(){return{isIphoneX:this.isIphoneX,title:"Hello",shwoType:!0,swiperCurrent:0,token:n.getStorageSync("token")||null,router:""}},created:function(){this.router=this.$platDiff.tabBarUrl(null,this.pageCount)},watch:{},methods:{navClick:function(t,e){"miniprogram"===t.jumpType?n.navigateToMiniProgram({appId:t.miniAppId,path:t.miniPath,extraData:t.extraData||{},success:function(n){console.log("跳转小程序成功",n)},fail:function(t){console.error("跳转小程序失败",t),n.showToast({title:"跳转失败，请稍后重试",icon:"none"})}}):t.url?this.$_reLaunch(t.url):console.warn("未配置跳转路径")}}};t.default=e}).call(this,e("543d")["default"])},c082:function(n,t,e){"use strict";e.r(t);var a=e("77dc"),r=e.n(a);for(var o in a)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return a[n]}))}(o);t["default"]=r.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/base-common/main-tab-bar/main-tab-bar-create-component',
+    {
+        'components/base-common/main-tab-bar/main-tab-bar-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('543d')['createComponent'](__webpack_require__("59dd"))
+        })
+    },
+    [['components/base-common/main-tab-bar/main-tab-bar-create-component']]
+]);
