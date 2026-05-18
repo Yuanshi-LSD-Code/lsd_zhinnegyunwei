@@ -119,6 +119,8 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
+
 const BASE_URL = 'https://ai.yuanshikeji.com';
 //const BASE_URL = 'https://devai.yuanshikeji.com';
 
@@ -140,8 +142,14 @@ function arrayBufferToString(buffer) {
 }
 
 export default {
+  computed: {
+    ...mapState({
+      userInfo: state => state.user.info,
+    })
+  },
   data() {
     return {
+	  userId: '',
       inputText: '',
       isLoading: false,
       isButtonEnabled: false,
@@ -188,6 +196,10 @@ export default {
   },
   onLoad() {
     // 页面加载时执行
+	//获取登录信息
+	this.userId = this.userInfo?.wx_mini_openid || '';
+	console.log('AI页面获取登录信息');
+	console.log(this.userId);
     // 初始化时按钮为失效状态
     this.isButtonEnabled = false;
     // 加载助手列表
@@ -198,6 +210,7 @@ export default {
     const systemInfo = uni.getSystemInfoSync();
     this.windowHeight = systemInfo.windowHeight;
     // 注意：不再在页面加载时加载历史记录，改为点击按钮时加载
+	
   },
   onShow() {
     // 页面显示时执行
